@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yilak & Meklit: Our Eternal Rules</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #09090b; scroll-behavior: smooth; }
+        .rule-card:hover { transform: translateY(-2px); border-color: rgba(219, 39, 119, 0.5); }
+        #main-content { display: none; }
+        .fade-in { animation: fadeIn 1.5s ease-in forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .swan-icon { filter: drop-shadow(0 0 10px rgba(219, 39, 119, 0.3)); }
+    </style>
+</head>
+<body class="text-zinc-100 font-sans">
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="fixed inset-0 flex flex-col items-center justify-center bg-zinc-950 z-50 px-6">
+        <div class="fade-in flex flex-col items-center">
+            <!-- Two Swans Symbol -->
+            <div class="flex items-center justify-center space-x-[-15px] mb-6 swan-icon">
+                <span class="text-6xl transform scale-x-[-1]">🦢</span>
+                <span class="text-6xl">🦢</span>
+            </div>
+            <h1 class="text-white text-3xl font-bold mb-2 text-center">Welcome, Yilak & Meklit</h1>
+            <p class="text-zinc-500 text-sm mb-10 italic text-center">"Two souls, one path, a hundred promises."</p>
+        </div>
+        
+        <div class="w-full max-w-xs fade-in" style="animation-delay: 0.8s;">
+            <p class="text-zinc-400 text-xs uppercase tracking-[0.2em] mb-3 text-center">Enter the Secret Code</p>
+            <input type="password" id="passwordInput" placeholder="••••••••" 
+                class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-pink-600 transition-all text-center tracking-widest lowercase">
+            <button onclick="checkPassword()" 
+                class="w-full mt-4 bg-pink-700 hover:bg-pink-600 text-white font-bold py-3 rounded-xl transition-all active:scale-95 shadow-lg shadow-pink-900/20 text-sm uppercase tracking-widest">
+                Unlock Our Rules
+            </button>
+            <p id="errorMessage" class="text-red-500 text-xs mt-3 text-center opacity-0 transition-opacity">Incorrect code. Try again, love.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="max-w-4xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <span class="text-4xl transform scale-x-[-1]">🦢</span>
+                <h1 class="text-4xl font-bold text-white">Yilak ❤️ Meklit</h1>
+                <span class="text-4xl">🦢</span>
+            </div>
+            <div class="h-1 w-24 bg-pink-600 mx-auto rounded-full mb-8"></div>
+            
+            <!-- Intro Text -->
+            <div class="max-w-xl mx-auto mb-16 text-zinc-400 leading-relaxed italic">
+                <p class="mb-4 text-zinc-200 text-lg">"To my dearest Meklit,"</p>
+                <p>
+                    What we have isn't just a relationship; it’s a sanctuary. From the moment our paths crossed, 
+                    I knew that 'us' was something worth protecting with everything I have. These rules aren't 
+                    restrictions—they are the pillars of the home we are building together. They are my promises 
+                    to you, and our commitment to never let the world change the way we love. 
+                </p>
+                <p class="mt-4">
+                    In every argument, every laugh, and every quiet moment, I choose you. Today, tomorrow, and forever.
+                </p>
+            </div>
+
+            <h2 class="text-pink-400 text-xl tracking-widest uppercase font-semibold text-center mb-8">The 100 Rules Of Our Love</h2>
+        </div>
+
+        <!-- Rules Grid -->
+        <div id="rules-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Rules will be injected here -->
+        </div>
+
+        <footer class="text-center mt-20 pb-10 border-t border-zinc-800 pt-10">
+            <p class="text-pink-500 font-medium text-lg">Made with ❤️ by Yilak for Meklit</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-8 text-xs text-zinc-500 uppercase tracking-widest hover:text-pink-400">
+                Back to Top ↑
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const SECRET_PASSWORD = "cupid";
+        
+        const allRules = [
+            // Conflict & Communication (Customized for your request)
+            "We fix problems immediately; we don't believe in 'cooling down' or walking away.",
+            "Silence is never a solution; we speak until we understand each other.",
+            "Nothing is ever hidden; transparency is our greatest strength.",
+            "We tackle the problem together, never each other.",
+            "No matter how angry we are, we stay in the room until it's resolved.",
+            "Distance makes things worse—we stay close when things get hard.",
+            "We don't hide our phone screens or our feelings.",
+            "Hiding the truth to 'protect' the other is still a lie.",
+            "We express our hurt immediately rather than letting it turn into a grudge.",
+            "If something is bothering us, we say it out loud, even if it's small.",
+            
+            // Your Original Core Rules
+            "Always tell the truth, even when it is uncomfortable.",
+            "No matter how busy life gets, we make time for each other.",
+            "Goodnight messages are mandatory.",
+            "We protect each other’s peace, not destroy it.",
+            "Arguments never cancel love.",
+            "Jealousy is handled with reassurance, not anger.",
+            "Every hug should feel like home.",
+            "Random compliments are part of the relationship contract.",
+            "We listen to understand, not just to reply.",
+            "No disappearing during difficult conversations.",
+            "Late-night deep talks are sacred.",
+            "We celebrate small moments like they are big victories.",
+            "Trust is earned daily and protected carefully.",
+            "No matter what happens, respect comes first.",
+            "We remind each other how loved we are.",
+            "One bad day never defines the relationship.",
+            "We stay loyal in private and in public.",
+            "Every memory together matters.",
+            "Meklit deserves to feel beautiful every single day.",
+            "Yilak and Meklit choose each other again and again.",
+            
+            // Extended Promises
+            "Morning texts should feel warm and genuine.",
+            "We never weaponize each other’s insecurities.",
+            "Silence is okay for peace, but never for anger.",
+            "We apologize sincerely and forgive honestly.",
+            "Dates matter, even simple ones.",
+            "We keep flirting no matter how long we stay together.",
+            "Loyalty is not temporary.",
+            "We support each other’s dreams without competition.",
+            "We celebrate growth, not perfection.",
+            "The relationship is never us versus each other.",
+            "When one feels weak, the other becomes stronger.",
+            "We never stop learning each other.",
+            "No comparing this love to past relationships.",
+            "We protect what we have from outside negativity.",
+            "Every kiss should mean something.",
+            "We create memories instead of counting mistakes.",
+            "Patience is part of real love.",
+            "No matter the distance, reassurance matters.",
+            "We make each other feel safe emotionally.",
+            "Tiny acts of love are never too small.",
+            "We laugh together as much as possible.",
+            "Honesty is more important than pride.",
+            "No giving up after hard moments.",
+            "We grow together instead of growing apart.",
+            "Love should feel calming, not confusing.",
+            "We choose kindness during arguments.",
+            "There is always room for affection.",
+            "Our relationship deserves effort every single day.",
+            "We become each other’s peace, not stress.",
+            "Forever starts with choosing each other today.",
+            "We prioritize our friendship as the foundation of our love.",
+            "Gifts don't have to be expensive to be meaningful.",
+            "We always defend each other when the other isn't in the room.",
+            "Your wins are my wins, always.",
+            "We never go to bed feeling unheard.",
+            "We keep our inside jokes alive.",
+            "We ask 'How can I support you today?' during stressful weeks.",
+            "We never share our private struggles with outsiders.",
+            "Physical touch is a priority, not an afterthought.",
+            "We acknowledge our mistakes without being defensive.",
+            "We give each other space to be individuals.",
+            "We keep the spark alive through surprise gestures.",
+            "We never stop saying 'Please' and 'Thank you' to each other.",
+            "We value quality over quantity in our time together.",
+            "We are each other’s biggest fans.",
+            "We respect each other's family and boundaries.",
+            "We don't keep score of who did what.",
+            "We stay curious about each other’s evolving interests.",
+            "We make decisions as a team.",
+            "We protect our 'us time' from digital distractions.",
+            "We celebrate our anniversary every single month.",
+            "We hold hands in public because I'm proud to be yours.",
+            "We talk about our future with excitement, not fear.",
+            "We keep our promises, no matter how small.",
+            "We are a safe harbor for each other’s secrets.",
+            "We choose love even when we don't 'feel' like it.",
+            "We never take each other for granted.",
+            "We are patient with each other’s healing.",
+            "We make our home a place of warmth.",
+            "We validate each other's feelings, always.",
+            "We never use the 'breakup' word as a threat.",
+            "We find beauty in our differences.",
+            "We make eye contact when we speak.",
+            "We never stop dating each other.",
+            "We prioritize our mental health together.",
+            "We are kind to each other's inner child.",
+            "We keep our love story private, but our commitment visible.",
+            "We listen to the things the other isn't saying.",
+            "We never let the sun set on a grudge.",
+            "We strive to be better for each other.",
+            "We embrace the messy parts of life together.",
+            "We offer grace when the other is tired.",
+            "We keep each other's dreams safe.",
+            "We are consistent in our affection.",
+            "We choose transparency over secrecy every time.",
+            "We make mundane chores feel like an adventure.",
+            "We love each other for who we are today.",
+            "We are the first person the other wants to call.",
+            "We trust the heart behind the words.",
+            "We believe in 'Us' above all else."
+        ];
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.toLowerCase().trim();
+            const error = document.getElementById('errorMessage');
+            const loginScreen = document.getElementById('login-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            if (input === SECRET_PASSWORD) {
+                loginScreen.style.transition = 'opacity 0.6s ease';
+                loginScreen.style.opacity = '0';
+                mainContent.style.display = 'block';
+                renderRules();
+                setTimeout(() => { loginScreen.remove(); }, 600);
+            } else {
+                error.style.opacity = '1';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPassword(); });
+
+        function renderRules() {
+            const container = document.getElementById('rules-container');
+            container.innerHTML = ''; 
+            allRules.forEach((rule, i) => {
+                const div = document.createElement('div');
+                div.className = "rule-card bg-zinc-900/40 border border-pink-900/20 p-4 rounded-xl flex gap-3";
+                div.innerHTML = `<span class="text-pink-500 font-bold opacity-70">${i + 1}</span><span class="text-zinc-300 text-sm leading-relaxed">${rule}</span>`;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
